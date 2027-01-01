@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SPARSH Backoffice — Topic-Wise Video Guide (Hinglish Voice)</title>
+<style>
+  :root{--bg:#0b1526;--panel:#132340;--card:#1a2f55;--border:#2d4a7c;--gold:#f5b43c;--teal:#2dc8b4;--text:#f2f6fc;--muted:#b0c2dc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#0b1526,#122446);color:var(--text);min-height:100vh}
+  header{padding:16px 24px;background:rgba(8,15,30,.92);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  header h1{font-size:19px;color:var(--gold)}
+  header p{font-size:12.5px;color:var(--muted)}
+  .wrap{max-width:1320px;margin:0 auto;padding:18px;display:grid;grid-template-columns:300px 1fr;gap:16px}
+  @media(max-width:860px){.wrap{grid-template-columns:1fr}}
+  .side{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .tbtn{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-align:left;color:var(--text);cursor:pointer}
+  .tbtn.active{border-color:var(--gold);background:#243d6b;box-shadow:0 0 0 1px var(--gold)}
+  .tbtn small{display:block;font-size:11px;color:var(--gold);font-weight:700}
+  .tbtn span{font-size:13.5px;font-weight:600}
+  .main{display:flex;flex-direction:column;gap:12px}
+  .vbox{background:#050b16;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+  .meta{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 18px}
+  .meta h2{font-size:18px;color:var(--gold)}
+  .meta .sub{font-size:13px;color:var(--muted);margin:4px 0 10px}
+  .nar{background:#0b1526;border-left:3px solid var(--teal);padding:10px 14px;border-radius:6px;font-size:14px;line-height:1.5}
+  .ctrls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .btn{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none}
+  .btn.gold{background:var(--gold);color:#0b1526;border-color:var(--gold)}
+  select.btn{padding:7px 10px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>SPARSH Backoffice — Topic-Wise Video Guide</h1>
+    <p>60 fps smooth real-computer simulations • Hinglish voiceover narration • All 8 topics</p>
+  </div>
+  <span id="vstat" style="font-size:12px;color:#b0c2dc">Checking voice...</span>
+</header>
+<div class="wrap">
+  <aside class="side" id="list"></aside>
+  <section class="main">
+    <div class="vbox">
+      <video id="vid" controls playsinline></video>
+    </div>
+    <div class="meta">
+      <h2 id="title">Loading...</h2>
+      <div class="sub" id="sub"></div>
+      <div class="nar" id="nar"></div>
+      <div class="ctrls">
+        <button class="btn gold" id="playAll">Play Video + Hinglish Voice</button>
+        <button class="btn" id="stopBtn">Stop</button>
+        <select class="btn" id="rate"><option value="0.9">0.9x</option><option value="1" selected>1.0x</option><option value="1.15">1.15x</option></select>
+        <a class="btn" id="dlLink" download>Download MP4</a>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+let TOPICS = [], idx = 0, voices = [];
+const vid = document.getElementById('vid');
+const list = document.getElementById('list');
+const title = document.getElementById('title');
+const sub = document.getElementById('sub');
+const nar = document.getElementById('nar');
+const dlLink = document.getElementById('dlLink');
+const vstat = document.getElementById('vstat');
+
+function loadVoices(){
+  voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  const ind = voices.find(v => /hi[-_]?IN|en[-_]?IN|Hindi|India/i.test(v.lang+' '+v.name));
+  vstat.textContent = ind ? 'Indian voice ready: '+ind.name : (voices.length ? 'Default browser voice' : 'Browser TTS unavailable');
+}
+if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+
+function pick(i){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  idx = i;
+  const t = TOPICS[i];
+  Array.from(list.children).forEach((el,k)=>el.className='tbtn'+(k===i?' active':''));
+  title.textContent = `Topic ${t.id}: ${t.title}`;
+  sub.textContent = t.subtitle;
+  nar.textContent = t.narration;
+  vid.src = t.file;
+  vid.load();
+  dlLink.href = t.file;
+}
+
+function speak(){
+  if(!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(TOPICS[idx].narration);
+  const ind = voices.find(v => /hi[-_]?IN|en[-_]?IN|Hindi|India/i.test(v.lang+' '+v.name));
+  if(ind){ u.voice = ind; u.lang = ind.lang; } else u.lang = 'hi-IN';
+  u.rate = parseFloat(document.getElementById('rate').value || '1');
+  speechSynthesis.speak(u);
+}
+
+document.getElementById('playAll').onclick = ()=>{ vid.currentTime = 0; vid.play(); speak(); };
+document.getElementById('stopBtn').onclick = ()=>{ vid.pause(); if(window.speechSynthesis) speechSynthesis.cancel(); };
+
+fetch('topics.json').then(r=>r.json()).then(data=>{
+  TOPICS = data;
+  TOPICS.forEach((t,i)=>{
+    const b = document.createElement('button');
+    b.className = 'tbtn';
+    b.innerHTML = `<small>TOPIC ${t.id} / ${TOPICS.length}</small><span>${t.title}</span>`;
+    b.onclick = ()=>pick(i);
+    list.appendChild(b);
+  });
+  pick(0);
+});
+</script>
+</body>
+</html>
