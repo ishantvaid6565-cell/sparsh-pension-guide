@@ -1,0 +1,52 @@
+name: Build Synced Win10 60fps Hinglish Video
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'scripts/render_synced_win10.py'
+      - '.github/workflows/build_synced_win10.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-synced-win10:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg, fonts, Pillow and edge-tts
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core
+          pip install --upgrade edge-tts pillow
+
+      - name: Render scene-synced Windows 10 60fps Hinglish video
+        env:
+          TTS_VOICE: hi-IN-MadhurNeural
+          TTS_RATE: "+0%"
+        run: python3 scripts/render_synced_win10.py
+
+      - name: Upload synced MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sparsh-win10-synced-60fps
+          path: videos_voiced/SPARSH_Win10_Synced_Login_and_Workflow_60fps.mp4
+
+      - name: Publish synced MP4 to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: synced-60fps
+          name: "SPARSH Win10 Synced 60fps Walkthrough (Hinglish Voiceover)"
+          body: "True Windows 10 desktop -> Firefox -> DigiGov -> Login Notes.txt -> CGDA SPARSH login -> full 4-stage workflow at 60 fps with scene-by-scene frame-accurate Hinglish voiceover (hi-IN-MadhurNeural)."
+          files: videos_voiced/SPARSH_Win10_Synced_Login_and_Workflow_60fps.mp4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
