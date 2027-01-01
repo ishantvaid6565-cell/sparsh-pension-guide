@@ -478,40 +478,61 @@ def ffprobe_dur(path):
     )
     return float(r.stdout.strip())
 
+async def synth_with_retry(text, out_mp3, retries=3):
+    for attempt in range(1, retries + 1):
+        try:
+            comm = edge_tts.Communicate(text, voice=VOICE, rate=RATE)
+            await comm.save(out_mp3)
+            return
+        except Exception as e:
+            print(f"  edge-tts attempt {attempt} failed: {e}")
+            if attempt == retries:
+                raise
+            await asyncio.sleep(2 * attempt)
+
 async def main():
     seg_files = []
     for sc in SCENES:
         sid = sc["id"]
         mp3 = os.path.join(WORK, f"{sid}.mp3")
-        raw_mp4 = os.path.join(WORK, f"{sid}_video.mp4")
         seg_mp4 = os.path.join(WORK, f"{sid}_synced.mp4")
 
         print(f"[{sid}] Generating voiceover ({VOICE})...")
-        comm = edge_tts.Communicate(sc["narration"], voice=VOICE, rate=RATE)
-        await comm.save(mp3)
-        dur = ffprobe_dur(mp3) + 0.35
+        await synth_with_retry(sc["narration"], mp3)
+        adur = ffprobe_dur(mp3)
+        dur = adur + 0.35
         n_frames = max(60, int(round(dur * FPS)))
-        print(f"  Exact audio={dur-0.35:.2f}s -> rendering {n_frames} frames @ {FPS}fps")
+        print(f"  Exact audio={adur:.2f}s (+0.35s breath) -> rendering {n_frames} frames @ {FPS}fps")
 
-        # Stream raw RGB frames straight into ffmpeg stdin (super fast & low disk usage!)
         ff = subprocess.Popen([
             "ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
             "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
             "-i", mp3,
+            "-af", "apad=pad_dur=0.5",
+            "-t", f"{dur:.3f}",
             "-c:v", "libx264", "-preset", "fast", "-crf", "22", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "1",
-            "-shortest", seg_mp4
-        ], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            seg_mp4
+        ], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
-        for i in range(n_frames):
-            t = i / max(1, n_frames - 1)
-            img = Image.new("RGB", (W, H), PAGE_BG)
-            dr = ImageDraw.Draw(img)
-            draw_scene(sid, dr, img, t, i)
-            ff.stdin.write(img.tobytes())
-        ff.stdin.close()
+        try:
+            for i in range(n_frames):
+                t = i / max(1, n_frames - 1)
+                img = Image.new("RGB", (W, H), PAGE_BG)
+                dr = ImageDraw.Draw(img)
+                draw_scene(sid, dr, img, t, i)
+                ff.stdin.write(img.tobytes())
+        except BrokenPipeError:
+            pass
+        finally:
+            try:
+                ff.stdin.close()
+            except Exception:
+                pass
+        stderr_out = ff.stderr.read().decode("utf-8", errors="replace")
         rc = ff.wait()
         if rc != 0:
+            print(stderr_out[-1000:])
             raise RuntimeError(f"ffmpeg failed on {sid} with code {rc}")
         seg_files.append(seg_mp4)
         print(f"  Done {seg_mp4}")
