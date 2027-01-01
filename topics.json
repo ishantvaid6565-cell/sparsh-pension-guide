@@ -1,0 +1,58 @@
+[
+  {
+    "id": "01",
+    "file": "videos/Topic_01_Login_and_4Stage_Workflow.mp4",
+    "title": "Login & 4-Stage SPARSH Workflow",
+    "subtitle": "Initiator ORD-ID se Verifier SER-ID tak smooth screen-recording guide",
+    "narration": "Namaskar! Is pehle video mein hum dekhenge SPARSH Backoffice portal ka poora chaar stage ka pension approval workflow. Stage one mein Initiator ORD-ID se login karke Tasks tab kholein, Manage Claim mein Add Retirement Order par click karein. Order number O slash order slash serial slash year format mein dalein, Part-II date dalein, number of retirees 01 rakhein aur DO-II PDF attach karke Save karein. Phir Retiree Details mein GPF number bina kisi letter ke dalein, Voluntary Retirement ke liye Rule 48 A aur Forenoon select karke Submit aur AAO ko bhej dein. Stage two mein Verifier ORD-ID yaani AAO sahib Worklist se file kholkar Digital Sign aur Approve karte hain. Stage three mein Initiator SER-ID sections A se H bharte hain aur Bank Validation successful hone ke baad forward karte hain. Aur stage four mein Verifier SER-ID final check, digital sign aur send kar dete hain!"
+  },
+  {
+    "id": "02",
+    "file": "videos/Topic_02_Documents_and_Scan_Sequence.mp4",
+    "title": "Documents & Scanning Sequence",
+    "subtitle": "Cross-check rules, Vigilance Clearance & exact 8-step scan order",
+    "narration": "Is doosre video mein hum dekhenge kaunse documents check karne hain aur scan ka sahi sequence kya hai. Naam attestation letter se milayein, date of birth aur GS number medical sheet se dekhein, spouse ka naam aur DOB marriage DO-II se aur bacchon ka birth DO-II se check karein. Passbook aur cancelled cheque dono verify karein, lekin upload sirf cancelled cheque karein. Vigilance clearance hona bahut zaroori hai. Scan sequence hai: Data Sheet, Retirement DO-II, Cancelled Cheque, Pensioner Descriptive Roll, Joint Photo with Spouse, Spouse Descriptive Roll, Commutation Application, aur SPARSH Declaration Form. Data Sheet, EOL Statement, Details of Family, DCRG aur MACP Certificate sirf computer record ke liye scan karein, portal par upload na karein."
+  },
+  {
+    "id": "03",
+    "file": "videos/Topic_03_Filling_Pension_Data_SER_ID.mp4",
+    "title": "Filling Pension Data (Sections A–H)",
+    "subtitle": "Save at TOP rule & 24-hour Bank Validation check",
+    "narration": "Teesre video mein hum Initiator SER-ID ke sections A se H dekhenge. Section A Personal Details mein naam, DOB, Aadhaar, PAN, address, CGHS ya FMA bharein aur Descriptive Roll aur Joint Photo upload karein. Section B Service Details mein MACP, date of joining, withheld gratuity serial number 58, aur commutation PDF attach karein. Section C Spouse Details mein same Spouse Descriptive Roll dono jagah upload karein, unmarried hone par khaali chhod dein. Section D Family Details mein bacchon ki entry ek-ek karke add karein. Section E Bank, F Nominee DCRG, aur G Other Pension bharkar har baar upar Save at TOP button dabayein. Chaubis ghante wait karke Bank Validation successful hone par hi cancelled cheque upload karein aur case forward karein."
+  },
+  {
+    "id": "04",
+    "file": "videos/Topic_04_Returned_Cases_and_Data_Correction.mp4",
+    "title": "Returned Cases & Data Correction",
+    "subtitle": "Inbox Correspondence fixes & Service Book golden rules",
+    "narration": "Chauthe video mein dekhte hain wapas aane wale cases aur data correction. Agar discrepancy ke saath case wapas aaye, toh Initiator SER-ID mein Worklist kholkar upar teen lines menu se Inbox aur phir Correspondence open karein. Discrepancy theek karke Next-Next, Save aur Forward kar dein. Phir Verifier SER-ID same path se digital sign aur approve karein. Sanction ke baad data correction ke liye Tasks mein Initiate Data Correction kholein aur GPF ya PPO number se search karein. Yaad rakhein: koi bhi badlaav karne se pehle Service Book mein entry zaroor karein, bina proof correction accept nahi hota, aur 2016 se pehle retire hue log directly SPARSH se process nahi hote."
+  },
+  {
+    "id": "05",
+    "file": "videos/Topic_05_Track_Claim_PPO_Search_PDV.mp4",
+    "title": "Track Claim, PPO Download & PDV",
+    "subtitle": "PPO dhoondhna (normal/death), unit search & pensioner PDV",
+    "narration": "Paanchvein video mein hum Track Claim, PPO download, Pensioner Search aur PDV dekhenge. PPO download karne ke liye Tasks mein Track Claim kholein aur Pension ID par click kar dein. Death case ke liye Search Parameters mein Order Type Death select karein. Agar sirf PPO number ya bank account pata ho, toh Pensioner Search use karein. Pensioner side PDV ke liye official site sparsh dot defencepension dot gov dot in kholein, PCDA se SMS par aaye credentials se login karein, naya password set karein, OTP ke saath dobara login karke apni details verify aur submit kar dein."
+  },
+  {
+    "id": "06",
+    "file": "videos/Topic_06_Cancellation_Order.mp4",
+    "title": "Cancellation Order Workflow",
+    "subtitle": "Adding, attaching DO-II & approving a cancellation order",
+    "narration": "Chhathe video mein Cancellation Order ka process dekhte hain. Initiator ORD-ID se login karke Tasks mein Cancellation Order aur phir Add Cancellation Order kholein. Order number, date aur number of retirees dalein, DO-II copy attach karke Save karein. Phir GPF ya PRAN number par click karke purana order select karein aur Submit kar dein. Aakhir mein Verifier ORD-ID apni Worklist se order ko digital sign aur approve kar denge."
+  },
+  {
+    "id": "07",
+    "file": "videos/Topic_07_Rules_Commutation_Family_ExGratia.mp4",
+    "title": "Rules: Commutation, Family & Ex-Gratia",
+    "subtitle": "15-year restoration, Rs 9,000 limit & 7-doc Ex-Gratia checklist",
+    "narration": "Saatvein video mein hum sabhi zaroori pension rules dekhenge. Commutation 15 saal mein restore hota hai, aur retirement ke ek saal baad commute karne ke liye Medical Board ka fitness certificate chahiye. FMA se CGHS ya CGHS se FMA change life mein sirf ek baar hota hai aur koi arrear nahi milta. Widow, unmarried ya divorced daughter tabhi eligible hain jab status parent ke lifetime mein hua ho aur income nau hazaar se kam ho. Disabled child shaadi ke baad bhi eligible hai, aur twins ko 50-50 share milta hai. Ex-Gratia ke liye saat documents chahiye: Pension Slip, File Received Report, Medical Docs, PPO, MoD BRDB Sanction Letter, DGBR Recommendation, aur PCDA Allahabad ka concurrence letter."
+  },
+  {
+    "id": "08",
+    "file": "videos/Topic_08_OMEX_Part_II_Officers.mp4",
+    "title": "OMEX Part-II Order (Officers)",
+    "subtitle": "500-series DO-II entry, serial allotment & amendments",
+    "narration": "Aakhiri video mein hum OMEX Part-II order process dekhte hain, jo sirf Officers ke liye hota hai aur 500 series se shuru hota hai. Form open karke PT order number, year, GS number, dates aur amount dalein. Multiple officers ke liye Tab dabakar agli entry karein. Serial number 1, Tab, 2, Tab, 3 allot karke form close karein. Correction ke liye Routing House Keeping mein Amend DO-II Particulars kholein, edit karein, aur Exit karke reopen zaroor verify karein."
+  }
+]
