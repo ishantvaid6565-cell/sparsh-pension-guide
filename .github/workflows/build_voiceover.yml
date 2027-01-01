@@ -1,0 +1,49 @@
+name: Build Hinglish Voiced Videos
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-voiceover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg and edge-tts
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          pip install --upgrade edge-tts
+
+      - name: Generate Hinglish voiceovers and merge into MP4s
+        env:
+          TTS_VOICE: hi-IN-MadhurNeural
+          TTS_RATE: "+5%"
+        run: python3 scripts/generate_voiceover.py
+
+      - name: Upload voiced MP4s as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sparsh-voiced-videos-hinglish
+          path: videos_voiced/*.mp4
+
+      - name: Publish voiced MP4s to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: voiced-latest
+          name: "SPARSH Backoffice Guide — Hinglish Voiced MP4 Videos"
+          body: "All 8 topic-wise 30fps simulated SPARSH Backoffice MP4 videos with baked-in Hinglish AI voiceover (hi-IN-MadhurNeural)."
+          files: videos_voiced/*.mp4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
