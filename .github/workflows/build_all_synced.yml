@@ -1,0 +1,52 @@
+name: Build All 8 Topics Synced 60fps (Hinglish Voice)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'scripts/render_all_topics_synced.py'
+      - '.github/workflows/build_all_synced.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-all-synced:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg, fonts, Pillow and edge-tts
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core
+          pip install --upgrade edge-tts pillow
+
+      - name: Render all 8 topic-wise synced 60fps Hinglish videos
+        env:
+          TTS_VOICE: hi-IN-MadhurNeural
+          TTS_RATE: "+0%"
+        run: python3 scripts/render_all_topics_synced.py
+
+      - name: Upload all 8 synced MP4s as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sparsh-all-8-topics-synced-60fps
+          path: videos_voiced/Topic_*_synced_60fps.mp4
+
+      - name: Publish all 8 synced MP4s to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: topics-synced-60fps
+          name: "SPARSH All 8 Topics — Synced 60fps (Hinglish Voiceover)"
+          body: "All 8 topic-wise SPARSH Backoffice training videos at 60 fps inside a Windows 10 + Firefox desktop UI, with frame-accurate scene-by-scene Hinglish AI voiceover (hi-IN-MadhurNeural)."
+          files: videos_voiced/Topic_*_synced_60fps.mp4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
